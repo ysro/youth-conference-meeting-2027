@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027년 1–2월 청년부 컨퍼런스 · 충청권·서울·경기권</title>
+<style>
+:root{color-scheme:light;--ink:#182b28;--muted:#52635f;--line:#d9e3dd;--paper:#fff;--green:#146557;--wash:#f2f6f2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f5f7f4;color:var(--ink);font:16px/1.65 "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+a{color:var(--green);text-underline-offset:.2em}
+a:focus-visible,[tabindex]:focus-visible{outline:3px solid #a25913;outline-offset:3px}
+.wrap{width:min(1180px,calc(100% - 48px));margin-inline:auto}
+.hero{background:#173e37;color:#f7f9f4;padding:58px 0 46px}
+.hero h1{font-size:clamp(2rem,5vw,3.65rem);line-height:1.18;letter-spacing:-.065em;margin:.25rem 0 .85rem}
+.hero p{color:#e1eee7;margin:.35rem 0}
+.hero .eyebrow{font-weight:700;letter-spacing:.045em;color:#c5e2d3}
+.nav{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.5rem}
+.nav a{border:1px solid #a4c2b4;border-radius:8px;padding:.38rem .78rem;color:#fff;text-decoration:none}
+.nav a:hover{background:#245248}
+main{padding:32px 0 48px}
+.region-tabs{display:flex;gap:.4rem;border-bottom:1px solid var(--line);margin-bottom:22px}
+.region-tabs a{display:block;padding:.6rem 1rem .55rem;font-weight:750;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent}
+.region-tabs a[aria-selected="true"]{border-color:var(--green);color:var(--green)}
+.region-tabs a:hover{background:#e9f1ea}
+.region-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.35rem 1rem;margin-bottom:17px}
+.region-heading .jump{display:flex;gap:.85rem;flex-wrap:wrap;font-size:.9rem}
+.region-heading h2{margin:0}
+.research-note{margin:0 0 1rem;color:var(--muted);font-size:.92rem}
+.region-panel + .region-panel{margin-top:34px}
+.region-panel[hidden]{display:none}
+.region-panel[hidden] + .region-panel{margin-top:0}
+
+h2{font-size:1.75rem;margin:0 0 .2rem;letter-spacing:-.04em}
+h3{font-size:1.2rem;margin:0 0 .65rem;letter-spacing:-.025em}
+.calendar-heading{margin-bottom:1.25rem}
+.calendar-heading p,.legend p{margin:.25rem 0;color:var(--muted)}
+.months{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.month{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.month h3{padding:16px 15px 11px;margin:0}
+table{border-collapse:collapse;width:100%}
+.calendar{table-layout:fixed;font-size:.86rem}
+.calendar thead{background:#edf4ee}
+.calendar th{padding:.48rem .25rem;text-align:center}
+.calendar td{height:87px;vertical-align:top;padding:7px;border-top:1px solid var(--line);border-right:1px solid var(--line)}
+.calendar td:last-child{border-right:0}
+.calendar .outside{background:#f0f3f0}
+.calendar time{display:block;font-weight:800;padding:0 3px;margin-bottom:.3rem}
+.calendar td:last-child time{color:#a14332}
+.calendar ul{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.entry{display:block;border-left:3px solid var(--accent);background:var(--tint);color:var(--ink);border-radius:3px 6px 6px 3px;padding:4px 6px;text-decoration:none;line-height:1.36;overflow-wrap:anywhere}
+.entry:hover{text-decoration:underline}
+.entry small{display:block;line-height:1.3;color:var(--muted);margin-top:2px}
+.empty{display:block;font-size:.7rem;color:var(--muted);padding:0 3px}
+.entry-status{display:block;font-size:.72rem;font-weight:750;line-height:1.35;margin-top:3px}
+.group-day{--accent:#146557;--tint:#d2f0e6}
+.entry.group-day{border-left-width:5px}
+.one{--accent:#217352;--tint:#dcefe3}
+.select{--accent:#245b89;--tint:#e4eff8}
+.ask{--accent:#9a631f;--tint:#fff1db}
+.unknown{--accent:#687770;--tint:#edf1ee}
+.limited{--accent:#825148;--tint:#f6ebe7}
+.legend{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 20px}
+.legend ul{display:flex;flex-wrap:wrap;gap:.55rem 1rem;padding:0;margin:.4rem 0;list-style:none;font-size:.85rem}
+.tag{display:inline-block;background:var(--tint);border-left:3px solid var(--accent);border-radius:4px;padding:.12rem .4rem;font-size:.78rem;font-weight:800;white-space:nowrap}
+.details{margin-top:32px}
+.application-summary{margin:0 0 24px}
+.application-summary h3,.application-summary h4{margin:0 0 .5rem}
+.application-summary h4{margin-top:1.1rem}
+.application-summary p{margin:.6rem 0;color:var(--muted);font-size:.9rem}
+.application-summary table{min-width:760px}
+.application-summary tbody th{width:24%}
+.application-summary td:first-child{width:15%}
+.application-summary td:nth-child(3){width:18%}
+.application-summary td:nth-child(4){width:25%}
+.application-summary .sources{margin-top:0}
+.details section{margin-top:18px}
+.table-scroll{overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.details table{min-width:880px;font-size:.9rem;line-height:1.5;text-align:left}
+.details thead{background:#e8f0ea}
+.details th,.details td{padding:.65rem .8rem;vertical-align:top}
+.details tbody th{font-weight:750}
+.details tbody tr+tr{border-top:1px solid var(--line)}
+.details tbody tr:target{background:#fff1cc}
+.details td:first-child{width:14%}
+.details tbody th{width:18%}
+.details td:nth-child(3){width:18%}
+.details td:nth-child(4){width:29%}
+.details small{display:block;margin-top:.27rem;color:var(--muted);font-size:.84rem}
+.sources{display:flex;gap:.3rem .7rem;flex-wrap:wrap;margin-top:.35rem;font-size:.82rem}
+footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem}
+footer p{margin:.4rem 0}
+@media(max-width:920px){.months{grid-template-columns:1fr}}
+@media(max-width:540px){.wrap{width:calc(100% - 26px)}.hero{padding:34px 0 28px}.calendar td{padding:4px}.entry{font-size:.75rem;padding:4px}.entry small{font-size:.68rem}.legend{padding:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:#fff;font-size:11pt}.wrap{width:100%}.hero{background:#fff;color:#182b28;padding:0 0 12px}.hero p,.hero .eyebrow{color:#182b28}.nav,.region-tabs,.jump{display:none}main{padding:0}.months{display:block}.month{margin-bottom:12px}.details table{min-width:0}.table-scroll{overflow:visible}.calendar tr,.details tr{break-inside:avoid}.entry,.tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <p class="eyebrow">2027년 1월–2월 · 금요일부터 일요일까지</p>
+  <h1>청년부 컨퍼런스 일정</h1>
+  <p>충청권과 서울·경기권의 찬양집회, 연합캠프, 말씀수련회</p>
+</div></header>
+<main class="wrap">
+  <nav class="region-tabs" aria-label="일정 보기">
+    <a id="tab-chungcheong" href="#chungcheong">충청권</a>
+    <a id="tab-capital" href="#capital">서울·경기권</a>
+    <a id="tab-friday" href="#friday">금요일 하루</a>
+  </nav>
+  
+  <section class="region-panel" id="chungcheong" aria-labelledby="heading-chungcheong">
+    <div class="region-heading">
+      <h2 id="heading-chungcheong">충청권</h2>
+      <nav class="jump" aria-label="충청권 빠른 이동">
+        <a href="#apply-chungcheong">하루 신청</a><a href="#calendar-chungcheong-1">1월 달력</a><a href="#calendar-chungcheong-2">2월 달력</a><a href="#event-table-chungcheong">회차별 하루 참석</a>
+      </nav>
+    </div>
+    <section class="details application-summary" id="apply-chungcheong" aria-labelledby="apply-title-chungcheong">
+      <h3 id="apply-title-chungcheong">금·토 하루 신청 안내</h3>
+      <h4>각자 신청해 같은 날 참석</h4>
+      <ul>
+        <li><a href="#ubf-0128">UBF 전국 청년대학생 수양회</a> · 예산 · 1/29(금) 또는 1/30(토) 하루 선택. 이메일 인증 후 참가비 확인. <a href="https://young.ubf.kr/register">개인 등록</a></li>
+        <li>네임리스 겨울캠프 · 대전 · <a href="#nameless-0121">1/22(금)</a> 또는 <a href="#nameless-0128">1/29(금)</a> 저녁집회 1회 20,000원, 현장 접수. 금요일 종일 50,000원 부분참여는 등록 교회의 일부 인원에게 적용돼요. <a href="https://nameless.or.kr/boards/337/view">부분참여 조건</a></li>
+      </ul>
+      <p>각자 신청하는 경우 참석할 날짜를 정하고, 약 20명이 같은 회차에 들어갈 수 있는지 잔여석이나 현장 수용 인원을 확인해 주세요.</p>
+      <h4 id="apply-group-chungcheong">교회 일괄 신청 문의</h4>
+      <p>오메가는 단체 신청서에 참석일을 적을 수 있어요. 하루 요금과 해당 날짜에 신청 가능한 인원은 주최 측에 확인해 주세요.</p>
+      <div class="table-scroll" tabindex="0" aria-labelledby="apply-group-chungcheong">
+      <table aria-labelledby="apply-group-chungcheong">
+        <thead><tr><th scope="col">참석일</th><th scope="col">행사 · 장소</th><th scope="col">단체 최소 인원</th><th scope="col">1인 참가비</th><th scope="col">신청 · 확인 사항</th></tr></thead>
+        <tbody><tr>
+          <td><strong>1/29(금) 18:00 입장 또는 1/30(토) 09:00 첫 세션</strong></td>
+          <th scope="row"><a href="#omega-0129">오메가교회 킹덤컨퍼런스 57차</a><small>대전 서구 · 오메가센터처치</small></th>
+          <td>미공개 · 신청서 1회 최대 150명</td>
+          <td>57차 공시가 30,000원(~12/27) · 33,000원(~1/10) · 35,000원(~1/28) · 현장 40,000원</td>
+          <td><div class="sources"><a href="https://www.vision-station.com/register/apply_group.html">공식 단체 신청서</a> <a href="https://www.vision-station.com/">공식 시간표·요금</a></div><small>57차 선택 → 참가자별 특이사항에 참석일 기재 → 무박 선택. 숙식 제외. 공시가의 하루 적용과 팀 전원 동일 날짜 참석은 문의 010-3163-2880.</small></td>
+        </tr></tbody>
+      </table>
+    </div>
+      <h4 id="apply-followup-chungcheong">하루 단체 접수 추가 확인이 필요한 후보</h4><div class="table-scroll" tabindex="0" aria-labelledby="apply-followup-chungcheong">
+      <table aria-labelledby="apply-followup-chungcheong">
+        <thead><tr><th scope="col">참석일</th><th scope="col">행사 · 장소</th><th scope="col">단체 최소 인원</th><th scope="col">1인 참가비</th><th scope="col">신청 · 확인 사항</th></tr></thead>
+        <tbody><tr>
+          <td><strong>1/16(토)</strong></td>
+          <th scope="row"><a href="#revival-day-0116">부흥세대 원데이캠프</a><small>충남 서산 · 꿈의학교</small></th>
+          <td>미공개</td>
+          <td>34,000원(~1/31 등록)</td>
+          <td><div class="sources"><a href="https://pf.kakao.com/_xeZKxeV">부흥세대 카카오톡 문의</a> <a href="https://imginn.com/p/DfHbKf7mPDO/">일정·요금</a></div><small>서산 원데이 일정 확인. 청년부 참가 대상과 교회 일괄 접수 문의.</small></td>
+        </tr><tr>
+          <td><strong>1/22(금) 또는 1/23(토)</strong></td>
+          <th scope="row"><a href="#vision-0121">비전캠프</a><small>충남 금산 · 중부대 충청국제캠퍼스 · 청년</small></th>
+          <td>일반 단체 등록 2명 이상</td>
+          <td>하루 방문 요금 미확인</td>
+          <td><div class="sources"><a href="https://www.visioncamp.com/customer-center/faq">공식 FAQ·문의</a></div><small>하루 방문 시간과 단체 접수 문의. 둘째 날 합류 요금은 숙소에 따라 80,000~85,000원.</small></td>
+        </tr><tr>
+          <td><strong>1/29(금) 또는 1/30(토)</strong></td>
+          <th scope="row"><a href="#juba-0128">주바라기 선교비전캠프</a><small>대전 · 목원대 · 청년·대학생</small></th>
+          <td>미공개</td>
+          <td>전체 95,000원 · 하루 요금 미확인</td>
+          <td><div class="sources"><a href="https://juba.co.kr/kor/main/index.html">공식 안내·신청</a></div><small>청년·대학 차수. 하루 단체 접수 문의 042-631-2000.</small></td>
+        </tr><tr>
+          <td><strong>1/29(금) 또는 1/30(토)</strong></td>
+          <th scope="row"><a href="#world-0128">월드미션 연합캠프</a><small>충남 천안 · 백석대 · 청년워십</small></th>
+          <td>미공개</td>
+          <td>하루 단체 요금 미확인</td>
+          <td><div class="sources"><a href="https://link.inpock.co.kr/wmcamp.net">공식 안내·문의</a></div><small>청년워십 차수 전체 등록 안내가 있어요. 금·토 하루 단체 접수 문의 0507-1407-2615.</small></td>
+        </tr></tbody>
+      </table>
+    </div>
+    </section>
+    <section aria-labelledby="weekends-chungcheong">
+      <div class="calendar-heading"><h3 id="weekends-chungcheong">주말 달력</h3><p>행사 이름을 누르면 표에서 전체 일정과 신청 정보를 볼 수 있어요.</p></div>
+      
+      <div class="legend" aria-label="하루 참석 범례"><ul>
+        <li><span class="tag group-day">하루 단체 신청</span> 단체 일일권 또는 교회 일괄 신청</li>
+        <li><span class="tag select">개인 하루 참석</span> 개인 1일권 또는 개인 날짜 선택</li>
+        <li><span class="tag one">원데이</span> 하루 행사 · 단체 접수 확인 필요</li>
+        <li><span class="tag ask">문의</span> 하루 참석 또는 단체 접수 문의</li>
+        <li><span class="tag unknown">미확인</span> 하루 참석 공지 미확인</li>
+        <li><span class="tag limited">제한</span> 저녁집회 또는 조건이 있는 부분 참석</li>
+      </ul></div>
+      <div class="months"><section class="month" id="calendar-chungcheong-1" aria-labelledby="calendar-title-chungcheong-1">
+        <h3 id="calendar-title-chungcheong-1">2027년 1월</h3>
+        <table class="calendar" aria-labelledby="calendar-title-chungcheong-1">
+          <thead><tr><th scope="col">금요일</th><th scope="col">토요일</th><th scope="col">일요일</th></tr></thead>
+          <tbody><tr><td data-date="2027-01-01"><time datetime="2027-01-01">1</time><span class="empty">확인된 일정 없음</span></td><td data-date="2027-01-02"><time datetime="2027-01-02">2</time><span class="empty">확인된 일정 없음</span></td><td data-date="2027-01-03"><time datetime="2027-01-03">3</time><span class="empty">확인된 일정 없음</span></td></tr><tr><td data-date="2027-01-08"><time datetime="2027-01-08">8</time><ul><li><a class="entry ask" href="#ecu-0104"><strong>ECU 겨울수련회</strong><small>충북 제천</small><span class="entry-status">부분 참석 개별 문의</span></a></li><li><a class="entry unknown" href="#marun-adult-0107"><strong>말씀운동연합 청장년</strong><small>충남 천안</small><span class="entry-status">하루 미확인 · 개인 등록</span></a></li></ul></td><td data-date="2027-01-09"><time datetime="2027-01-09">9</time><ul><li><a class="entry ask" href="#ecu-0104"><strong>ECU 겨울수련회</strong><small>충북 제천</small><span class="entry-status">부분 참석 개별 문의</span></a></li><li><a class="entry unknown" href="#marun-adult-0107"><strong>말씀운동연합 청장년</strong><small>충남 천안</small><span class="entry-status">하루 미확인 · 개인 등록</span></a></li></ul></td><td data-date="2027-01-10"><time datetime="2027-01-10">10</time><span class="empty">확인된 일정 없음</span></td></tr><tr><td data-date="2027-01-15"><time datetime="2027-01-15">15</time><ul><li><a class="entry unknown" href="#revival-0114"><strong>부흥세대 겨울캠프</strong><small>충남 천안 · 대학·청년</small><span class="entry-status">하루 공지 미확인</span></a></li></ul></td><td data-date="2027-01-16"><time datetime="2027-01-16">16</time><ul><li><a class="entry unknown" href="#revival-0114"><strong>부흥세대 겨울캠프</strong><small>충남 천안 · 대학·청년</small><span class="entry-status">하루 공지 미확인</span></a></li><li><a class="entry one" href="#revival-day-0116"><strong>부흥세대 원데이</strong><small>충남 서산</small><span class="entry-status">원데이 · 대상·단체 문의</span></a></li></ul></td><td data-date="2027-01-17"><time datetime="2027-01-17">17</time><span class="empty">확인된 일정 없음</span></td></tr><tr><td data-date="2027-01-22"><time datetime="2027-01-22">22</time><ul><li><a class="entry ask" href="#vision-0121"><strong>비전캠프</strong><small>충남 금산 · 청년</small><span class="entry-status">하루 방문 문의</span></a></li><li><a class="entry unknown" href="#revival-0121"><strong>부흥세대 겨울캠프</strong><small>충남 천안 · 청소년·청년 바이블캠프</small><span class="entry-status">하루 공지 미확인</span></a></li><li><a class="entry limited" href="#nameless-0121"><strong>네임리스 겨울캠프</strong><small>대전 · 28차</small><span class="entry-status">저녁집회 2만 원 · 현장</span></a></li></ul></td><td data-date="2027-01-23"><time datetime="2027-01-23">23</time><ul><li><a class="entry ask" href="#vision-0121"><strong>비전캠프</strong><small>충남 금산 · 청년</small><span class="entry-status">하루 방문 문의</span></a></li><li><a class="entry unknown" href="#revival-0121"><strong>부흥세대 겨울캠프</strong><small>충남 천안 · 청소년·청년 바이블캠프</small><span class="entry-status">하루 공지 미확인</span></a></li><li><a class="entry limited" href="#nameless-0121"><strong>네임리스 겨울캠프</strong><small>대전 · 28차</small><span class="entry-status">마지막 날 · 일부 인원 대상</span></a></li></ul></td><td data-date="2027-01-24"><time datetime="2027-01-24">24</time><span class="empty">확인된 일정 없음</span></td></tr><tr><td data-date="2027-01-29"><time datetime="2027-01-29">29</time><ul><li><a class="entry limited" href="#joy-0128"><strong>조이코리아 복음캠프</strong><small>충남 아산 · 청년·대학생</small><span class="entry-status">부분 참석 현장 접수</span></a></li><li><a class="entry limited" href="#nameless-0128"><strong>네임리스 겨울캠프</strong><small>대전 · 30차</small><span class="entry-status">저녁집회 2만 원 · 현장</span></a></li><li><a class="entry unknown" href="#juba-0128"><strong>주바라기 선교비전캠프</strong><small>대전 · 청년·대학생</small><span class="entry-status">하루 공지 미확인</span></a></li><li><a class="entry ask" href="#world-0128"><strong>월드미션 연합캠프</strong><small>충남 천안 · 청년워십</small><span class="entry-status">저녁집회 차수별 문의</span></a></li><li><a class="entry select" href="#ubf-0128"><strong>UBF 청년대학생 수양회</strong><small>충남 예산</small><span class="entry-status">개인 하루 선택</span></a></li><li><a class="entry ask" href="#omega-0129"><strong>킹덤컨퍼런스 57차</strong><small>대전 서구</small><span class="entry-status">단체 양식 · 하루 조건 문의 · 18:00 입장</span></a></li></ul></td><td data-date="2027-01-30"><time datetime="2027-01-30">30</time><ul><li><a class="entry limited" href="#joy-0128"><strong>조이코리아 복음캠프</strong><small>충남 아산 · 청년·대학생</small><span class="entry-status">부분 참석 현장 접수</span></a></li><li><a class="entry limited" href="#nameless-0128"><strong>네임리스 겨울캠프</strong><small>대전 · 30차</small><span class="entry-status">마지막 날 · 일부 인원 대상</span></a></li><li><a class="entry unknown" href="#juba-0128"><strong>주바라기 선교비전캠프</strong><small>대전 · 청년·대학생</small><span class="entry-status">하루 공지 미확인</span></a></li><li><a class="entry ask" href="#world-0128"><strong>월드미션 연합캠프</strong><small>충남 천안 · 청년워십</small><span class="entry-status">저녁집회 차수별 문의</span></a></li><li><a class="entry select" href="#ubf-0128"><strong>UBF 청년대학생 수양회</strong><small>충남 예산</small><span class="entry-status">개인 하루 선택</span></a></li><li><a class="entry ask" href="#omega-0129"><strong>킹덤컨퍼런스 57차</strong><small>대전 서구</small><span class="entry-status">단체 양식 · 하루 조건 문의 · 09:00 첫 세션</span></a></li></ul></td><td data-date="2027-01-31"><time datetime="2027-01-31">31</time><ul><li><a class="entry select" href="#ubf-0128"><strong>UBF 청년대학생 수양회</strong><small>충남 예산</small></a></li></ul></td></tr></tbody>
+        </table>
+      </section><section class="month" id="calendar-chungcheong-2" aria-labelledby="calendar-title-chungcheong-2">
+        <h3 id="calendar-title-chungcheong-2">2027년 2월</h3>
+        <table class="calendar" aria-labelledby="calendar-title-chungcheong-2">
+          <thead><tr><th scope="col">금요일</th><th scope="col">토요일</th><th scope="col">일요일</th></tr></thead>
+          <tbody><tr><td data-date="2027-02-05"><time datetime="2027-02-05">5</time><span class="empty">확인된 일정 없음</span></td><td data-date="2027-02-06"><time datetime="2027-02-06">6</time><span class="empty">확인된 일정 없음</span></td><td data-date="2027-02-07"><time datetime="2027-02-07">7</time><span class="empty">확인된 일정 없음</span></td></tr><tr><td data-date="2027-02-12"><time datetime="2027-02-12">12</time><span class="empty">확인된 일정 없음</span></td><td data-date="2027-02-13"><time datetime="2027-02-13">13</time><span class="empty">확인된 일정 없음</span></td><td data-date="2027-02-14"><time datetime="2027-02-14">14</time><span class="empty">확인된 일정 없음</span></td></tr><tr><td data-date="2027-02-19"><time datetime="2027-02-19">19</time><span class="empty">확인된 일정 없음</span></td><td data-date="2027-02-20"><time datetime="2027-02-20">20</time><span class="empty">확인된 일정 없음</span></td><td data-date="2027-02-21"><time datetime="2027-02-21">21</time><span class="empty">확인된 일정 없음</span></td></tr><tr><td data-date="2027-02-26"><time datetime="2027-02-26">26</time><span class="empty">확인된 일정 없음</span></td><td data-date="2027-02-27"><time datetime="2027-02-27">27</time><span class="empty">확인된 일정 없음</span></td><td data-date="2027-02-28"><time datetime="2027-02-28">28</time><span class="empty">확인된 일정 없음</span></td></tr></tbody>
+        </table>
+      </section></div>
+    </section>
+    <section class="details" id="event-table-chungcheong" aria-labelledby="event-title-chungcheong">
+      <h3 id="event-title-chungcheong">회차별 하루 참석 안내</h3>
+      <p class="research-note">2026.12.06 공개 공지 기준 · 금·토 일정과 하루 참석 조건, 교회 단체 신청 여부를 회차별로 확인했어요.</p>
+      <section id="table-chungcheong-1" aria-labelledby="table-title-chungcheong-1">
+        <h3 id="table-title-chungcheong-1">1월 행사</h3>
+        <div class="table-scroll" tabindex="0" aria-label="1월 행사 표">
+          <table><thead><tr><th scope="col">금·토·일 일정</th><th scope="col">행사</th><th scope="col">장소 · 대상</th><th scope="col">하루 참석 공지 · 조건</th><th scope="col">교회 단체 · 확인 출처</th></tr></thead>
+          <tbody><tr id="ecu-0104">
+          <td><strong>1/8(금) · 1/9(토)</strong><small>전체 1/4(월)~1/9(토)</small></td>
+          <th scope="row">ECU 겨울수련회</th>
+          <td>충북 제천 · 청풍유스호스텔<small>대학생·예비 대학생</small></td>
+          <td><span class="tag ask">부분 참석 문의</span><small>공식 신청 안내에 부분 참석은 개별 문의라고 나와요. 금·토 하루의 확정 요금과 교회 일괄 등록은 확인되지 않았어요. 문의 010-8474-4866.</small></td>
+          <td>하루 일괄 접수 미확인<div class="sources"><a href="https://www.ecukorea.com/2027-winter">공식 안내</a></div></td>
+        </tr><tr id="marun-adult-0107">
+          <td><strong>1/8(금) · 1/9(토)</strong><small>전체 1/7(목)~1/9(토)</small></td>
+          <th scope="row">말씀운동연합 청장년 말씀수련회</th>
+          <td>충남 천안 · 상록리조트<small>청장년</small></td>
+          <td><span class="tag unknown">하루 공지 미확인</span><small>공식 공고에는 현장 전체 등록비(17만 5천 원)와 개인 등록이 안내돼 있어요. 하루 등록 안내는 없고 단체 등록은 받지 않는다고 명시돼 있어요. 등록 문의 010-4923-2720.</small></td>
+          <td>공식 안내상 단체 등록 없음<div class="sources"><a href="https://www.marun5.org/post/27%EA%B2%A8%EC%9A%B8-%EC%B2%AD%EC%9E%A5%EB%85%84-%EB%93%B1%EB%A1%9D%EB%A7%81%ED%81%AC">공식 등록 공지</a></div></td>
+        </tr><tr id="revival-0114">
+          <td><strong>1/15(금) · 1/16(토)</strong><small>전체 1/14(목)~1/16(토)</small></td>
+          <th scope="row">부흥세대 겨울캠프<small>대학·청년</small></th>
+          <td>충남 천안 · 호서대 천안캠퍼스<small>대학·청년 또는 청소년·청년 (차수별)</small></td>
+          <td><span class="tag unknown">하루 공지 미확인</span><small>천안의 각 차수는 목~토예요. 금·토 중 하루만 교회 단체로 등록하는 규정은 확인되지 않았어요.</small></td>
+          <td>하루 일괄 접수 미확인<div class="sources"><a href="https://imginn.com/p/DfHbKf7mPDO/">일정 공지</a></div></td>
+        </tr><tr id="revival-day-0116">
+          <td><strong>1/16(토)</strong><small>전체 1/16(토)</small></td>
+          <th scope="row">부흥세대 원데이캠프</th>
+          <td>충남 서산 · 꿈의학교<small>청년 참가 여부 확인 필요</small></td>
+          <td><span class="tag one">원데이 공지</span><small>공개 홍보 기준 3만 4천 원. 토요일 하루 행사예요. 청년 참가 여부와 교회 단체 접수 방식은 확인이 필요해요.</small></td>
+          <td>청년 참가와 단체 접수 미확인<div class="sources"><a href="https://revivalgeneration.net/main/bbs/content.php?co_id=s2_6">주최 측 안내</a> <a href="https://imginn.com/p/DfHbKf7mPDO/">일정·참가비</a> <a href="https://pf.kakao.com/_xeZKxeV">부흥세대 채널</a></div></td>
+        </tr><tr id="vision-0121">
+          <td><strong>1/22(금) · 1/23(토)</strong><small>전체 1/21(목)~1/23(토)</small></td>
+          <th scope="row">비전캠프<small>청년</small></th>
+          <td>충남 금산 · 중부대 충청국제캠퍼스<small>청년</small></td>
+          <td><span class="tag ask">방문 별도 문의</span><small>일반 단체 등록은 2명부터예요. 둘째 날부터 합류하는 청년 부분등록은 8만~8만 5천 원이에요. 하루 방문 등록에는 별도 조건이 적용되므로 접수팀에 문의해 주세요. 문의 070-8668-5025.</small></td>
+          <td>일반 단체 2명부터 · 하루 방문 별도<div class="sources"><a href="https://www.visioncamp.com/">공식 일정</a> <a href="https://www.visioncamp.com/customer-center/faq">등록 FAQ</a></div></td>
+        </tr><tr id="revival-0121">
+          <td><strong>1/22(금) · 1/23(토)</strong><small>전체 1/21(목)~1/23(토)</small></td>
+          <th scope="row">부흥세대 겨울캠프<small>청소년·청년 바이블캠프</small></th>
+          <td>충남 천안 · 호서대 천안캠퍼스<small>대학·청년 또는 청소년·청년 (차수별)</small></td>
+          <td><span class="tag unknown">하루 공지 미확인</span><small>천안의 각 차수는 목~토예요. 금·토 중 하루만 교회 단체로 등록하는 규정은 확인되지 않았어요.</small></td>
+          <td>하루 일괄 접수 미확인<div class="sources"><a href="https://imginn.com/p/DfHbKf7mPDO/">일정 공지</a></div></td>
+        </tr><tr id="nameless-0121">
+          <td><strong>1/22(금) · 1/23(토)</strong><small>전체 1/21(목)~1/23(토)</small></td>
+          <th scope="row">네임리스 겨울캠프<small>28차</small></th>
+          <td>대전 · 배재대학교 21세기관 스포렉스홀<small>청소년·청년</small></td>
+          <td><span class="tag limited">저녁집회·제한 부분 참석</span><small>금요일 저녁집회 1회 2만 원, 현장 접수. 등록 교회의 일부 인원은 금요일 오전~저녁 5만 원(2식), 토요일 마지막 날 오전~오후 무료(부가 항목 별도 확인)로 안내돼 있어요. 청년부 전원 사전 일괄 접수는 확인되지 않았어요.</small></td>
+          <td>저녁집회 현장 접수 · 하루 부분등록은 등록 교회의 일부 인원<div class="sources"><a href="https://nameless.or.kr/">공식 일정</a> <a href="https://nameless.or.kr/boards/337/view">부분 참석 규정</a> <a href="https://nameless.or.kr/boards/190/view?referer=%2Fpages%2Fquestion">금요 저녁집회·현장 접수</a> <a href="https://nameless.or.kr/boards/331/view?referer=%2Fpages%2Fquestion">시간대별 부분 요금</a></div></td>
+        </tr><tr id="joy-0128">
+          <td><strong>1/29(금) · 1/30(토)</strong><small>전체 1/28(목)~1/30(토)</small></td>
+          <th scope="row">조이코리아 복음캠프<small>청년·대학생</small></th>
+          <td>충남 아산 · 호서대 아산캠퍼스<small>청년·대학생</small></td>
+          <td><span class="tag limited">부분 참석 현장 접수</span><small>이번 겨울 안내에는 부분 참석자를 온라인 신청 인원에서 제외하라고 안내돼 있어요. 별도 FAQ는 부분 참석의 현장 접수를 안내해요. 교회 전원 방문 조건과 금·토 하루 요금은 확인되지 않았어요.</small></td>
+          <td>전체 팀의 하루 접수 조건 미확인<div class="sources"><a href="https://cnts.godpeople.com/p/88697">일정 공고</a> <a href="https://www.joykorea.org/main/bbs/board.php?bo_table=s6_1&amp;wr_id=197">2027 겨울 등록 공지</a> <a href="https://joykorea.org/main/bbs/board.php?bo_table=s6_6_1&amp;page=3&amp;wr_id=32">부분 참석 현장 접수 FAQ</a></div></td>
+        </tr><tr id="nameless-0128">
+          <td><strong>1/29(금) · 1/30(토)</strong><small>전체 1/28(목)~1/30(토)</small></td>
+          <th scope="row">네임리스 겨울캠프<small>30차</small></th>
+          <td>대전 · 배재대학교 21세기관 스포렉스홀<small>청소년·청년</small></td>
+          <td><span class="tag limited">저녁집회·제한 부분 참석</span><small>금요일 저녁집회 1회 2만 원, 현장 접수. 등록 교회의 일부 인원은 금요일 오전~저녁 5만 원(2식), 토요일 마지막 날 오전~오후 무료(부가 항목 별도 확인)로 안내돼 있어요. 청년부 전원 사전 일괄 접수는 확인되지 않았어요.</small></td>
+          <td>저녁집회 현장 접수 · 하루 부분등록은 등록 교회의 일부 인원<div class="sources"><a href="https://nameless.or.kr/">공식 일정</a> <a href="https://nameless.or.kr/boards/337/view">부분 참석 규정</a> <a href="https://nameless.or.kr/boards/190/view?referer=%2Fpages%2Fquestion">금요 저녁집회·현장 접수</a> <a href="https://nameless.or.kr/boards/331/view?referer=%2Fpages%2Fquestion">시간대별 부분 요금</a></div></td>
+        </tr><tr id="juba-0128">
+          <td><strong>1/29(금) · 1/30(토)</strong><small>전체 1/28(목)~1/30(토)</small></td>
+          <th scope="row">주바라기 선교비전캠프<small>청년·대학생</small></th>
+          <td>대전 · 목원대<small>청년·대학생</small></td>
+          <td><span class="tag unknown">하루 공지 미확인</span><small>전체 1인 9만 5천 원(식사·숙박·교재 포함). 교회 명의로 신청할 수 있고, 하루 단체 등록 조건은 확인되지 않았어요. 문의 042-631-2000.</small></td>
+          <td>전체 교회 신청 가능 · 하루 미확인<div class="sources"><a href="https://juba.co.kr/kor/main/">주최 측 안내</a></div></td>
+        </tr><tr id="world-0128">
+          <td><strong>1/29(금) · 1/30(토)</strong><small>전체 1/28(목)~1/30(토)</small></td>
+          <th scope="row">월드미션 연합캠프<small>청년워십</small></th>
+          <td>충남 천안 · 백석대<small>청년·대학생</small></td>
+          <td><span class="tag ask">저녁집회 유형 안내</span><small>주최 측 FAQ에 저녁집회 참여 유형이 있어요. 이 차수에서 금·토 하루 단체 사전 접수가 가능한지는 확인되지 않았어요. 문의 0507-1407-2615.</small></td>
+          <td>청년워십 차수 하루·저녁 접수 조건 미확인<div class="sources"><a href="https://cnts.godpeople.com/p/88781">일정 공고</a> <a href="https://wmcamp.app/camp/register">청년워십 공식 신청서</a> <a href="https://www.wmcamp.net/INTRO">주최 측 FAQ</a></div></td>
+        </tr><tr id="ubf-0128">
+          <td><strong>1/29(금) · 1/30(토) · 1/31(일)</strong><small>전체 1/28(목)~1/31(일)</small></td>
+          <th scope="row">UBF 전국 청년대학생 수양회</th>
+          <td>충남 예산 · 리솜리조트<small>청년·대학생</small></td>
+          <td><span class="tag select">개인 하루 선택</span><small>1/29(금) 또는 1/30(토) 하루를 개인 등록에서 선택할 수 있어요. 금요일 하루 참가비는 공개 안내에서 확인되지 않았어요. 이메일 인증 후 해당 날짜를 선택하면 자동 계산돼요. 센터별 단체 송금은 안내돼 있고, 외부 교회 일괄 접수는 확인되지 않았어요.</small></td>
+          <td>외부 교회 일괄 접수 미확인<div class="sources"><a href="https://young.ubf.kr/">공식 일정</a> <a href="https://young.ubf.kr/register">등록</a></div></td>
+        </tr><tr id="omega-0129">
+          <td><strong>1/29(금) · 1/30(토)</strong><small>전체 1/29(금)~1/30(토)</small></td>
+          <th scope="row">오메가교회 킹덤컨퍼런스 57차</th>
+          <td>대전 서구 · 오메가센터처치<small>청장년</small></td>
+          <td><span class="tag ask">부분 참석 일정 기재</span><small>단체 신청서에서 57차를 선택한 뒤 참가자별 특이사항에 1/29(금)만 또는 1/30(토)만을 적고 무박으로 표시할 수 있어요. 57차 공시가는 숙식 제외 3만 원(~12/27), 3만 3천 원(~1/10), 3만 5천 원(~1/28), 현장 4만 원이에요. 인당 가등록비 1만 원이 포함돼요. 하루 적용 요금과 팀 전원 동일 날짜 참석은 주최 측 확인이 필요해요. 문의 010-3163-2880.</small></td>
+          <td>단체 양식 있음 · 전원 같은 날 참석과 하루 요금 문의<div class="sources"><a href="https://www.vision-station.com/register/apply_group.html">공식 단체 신청서</a> <a href="https://www.vision-station.com/">공식 시간표·요금</a> <a href="https://kwma.org/%EC%82%AC%EC%97%AD%EC%95%88%EB%82%B4/?vid=38">공식 포스터</a></div></td>
+        </tr></tbody></table>
+        </div>
+      </section><section id="table-chungcheong-2" aria-labelledby="table-title-chungcheong-2">
+        <h3 id="table-title-chungcheong-2">2월 행사</h3>
+        <p class="legend">이번 조사에서 확인된 2월 청년부 대상 일정은 없어요.</p>
+      </section>
+    </section>
+  </section>
+  <section class="region-panel" id="capital" aria-labelledby="heading-capital">
+    <div class="region-heading">
+      <h2 id="heading-capital">서울·경기권</h2>
+      <nav class="jump" aria-label="서울·경기권 빠른 이동">
+        <a href="#apply-capital">하루 신청</a><a href="#calendar-capital-1">1월 달력</a><a href="#calendar-capital-2">2월 달력</a><a href="#event-table-capital">회차별 하루 참석</a>
+      </nav>
+    </div>
+    <section class="details application-summary" id="apply-capital" aria-labelledby="apply-title-capital">
+      <h3 id="apply-title-capital">금·토 하루 신청 안내</h3>
+      <h4>각자 신청해 같은 날 참석</h4>
+      <ul>
+        <li><a href="#ccmhub-0109">CCMHUB 기독교문화·행사기획 컨퍼런스</a> · 서울 용산 · 1/9(토) 14:00–17:00 · 10,000원. <a href="https://event-us.kr/ccmhub/event/140780">수강권 신청</a></li>
+        <li><a href="#again-0125">Again 1907 평양대부흥회</a> · 파주 · 1/29(금) 성인 20,000원 또는 1/30(토) 무료. <a href="https://again1907.kr/gathering/registration">날짜 선택 신청</a></li>
+        <li><a href="#lamef-0210">로잔 미디어 인게이지먼트 포럼</a> · 서울 용산 · 2/12(금) · 40,000원 또는 점심 포함 48,000원. <a href="https://event-us.kr/lamefkorea/event/129879">1일권 신청</a></li>
+      </ul>
+      <p>각자 신청하는 경우 참석할 날짜를 정하고, 약 20명이 같은 회차에 들어갈 수 있는지 잔여석을 확인해 주세요.</p>
+      <h4 id="apply-group-capital">교회 일괄 신청</h4>
+      <p>하루 단체 접수 안내가 있는 6개 회차예요. 요금은 1인 기준이에요.</p>
+      <div class="table-scroll" tabindex="0" aria-labelledby="apply-group-capital">
+      <table aria-labelledby="apply-group-capital">
+        <thead><tr><th scope="col">참석일</th><th scope="col">행사 · 장소</th><th scope="col">단체 최소 인원</th><th scope="col">1인 참가비</th><th scope="col">신청 · 확인 사항</th></tr></thead>
+        <tbody><tr>
+          <td><strong>1/8(금) 또는 1/9(토)</strong></td>
+          <th scope="row"><a href="#arkcrew-0107">아크크루 윈터 미션캠프 ‘깨뜨림’</a><small>경기 광주시 · 광림수도원 · 선교·찬양·말씀</small></th>
+          <td>미공개 · 10명 이상 할인 안내</td>
+          <td>49,000원 · 무박 하루</td>
+          <td><div class="sources"><a href="https://pf.kakao.com/_vXwEG/chat">카카오톡 단체 접수</a> <a href="https://cnts.godpeople.com/p/88848">부분 참석 안내</a></div><small>토요일은 정오 종료. 하루 요금의 단체 할인 적용은 접수처 확인.</small></td>
+        </tr><tr>
+          <td><strong>1/29(금) 10:00–23:00</strong></td>
+          <th scope="row"><a href="#fic-0128">피아워십 FIC 윈터캠프</a><small>서울 영등포구 · 여의도순복음교회 본당</small></th>
+          <td>10명 이상</td>
+          <td>63,000원 · 단체 일일권</td>
+          <td><div class="sources"><a href="https://smartstore.naver.com/faithinaction/products/13782450391">공식 예매처</a> <a href="https://imginn.com/p/DfZPZxamJW6/">공개 요금 안내</a></div><small>예매처에서 1/29(금) 옵션과 잔여 수량 확인.</small></td>
+        </tr><tr>
+          <td><strong>2/20(토) 10:30–18:00</strong></td>
+          <th scope="row"><a href="#world-day-0220">월드미션 원데이캠프</a><small>경기 화성 · 효행중앙교회 본성전 · 원데이 1차</small></th>
+          <td>미공개</td>
+          <td>25,000원(~1/3) · 30,000원(~2/7) · 35,000원(2/8~), 식비 포함</td>
+          <td><div class="sources"><a href="https://wmcamp.app/camp/register">교회 신청서</a></div><small>신청서에서 원데이1차 선택.</small></td>
+        </tr><tr>
+          <td><strong>2/20(토) 12:30–20:30</strong></td>
+          <th scope="row"><a href="#jpeople-0220">제이피플워십 예수제자캠프 G.L.O.W</a><small>서울 성북구 · 정릉 벧엘교회</small></th>
+          <td>미공개 · 대표자 일괄 접수</td>
+          <td>25,000원(~12/31) · 28,000원(1/1~), 저녁 포함</td>
+          <td><div class="sources"><a href="https://pf.kakao.com/_DKQJd">카카오톡 1:1 접수</a> <a href="https://www.youtube.com/channel/UCCO3nSB18_0K6TupPZPS6AA">주최 측 공지</a></div><small>2/14 또는 선착순 500명 마감.</small></td>
+        </tr><tr>
+          <td><strong>2/20(토) 14:00–21:00</strong></td>
+          <th scope="row"><a href="#campup-0220">아워럽 ONE DAY 캠프업</a><small>서울 마포구 · 아현장로교회 · 원데이</small></th>
+          <td>미공개</td>
+          <td>28,000원(~12/31) · 30,000원(1/1~17) · 33,000원(1/18~2/7)</td>
+          <td><div class="sources"><a href="https://docs.google.com/forms/d/e/1FAIpQLSejJekfNKSqNnIdNUNrYKIHAvg3BI3nb1riY8nkzRyXBAR30Q/viewform">교회 참여 신청서</a></div><small>교회 참여를 선택하고 총인원 입력.</small></td>
+        </tr><tr>
+          <td><strong>2/27(토) 10:30–18:00</strong></td>
+          <th scope="row"><a href="#world-day-0227">월드미션 원데이캠프</a><small>경기 화성 · 효행중앙교회 본성전 · 원데이 2차</small></th>
+          <td>미공개</td>
+          <td>25,000원(~1/3) · 30,000원(~2/7) · 35,000원(2/8~), 식비 포함</td>
+          <td><div class="sources"><a href="https://wmcamp.app/camp/register">교회 신청서</a></div><small>신청서에서 원데이2차 선택.</small></td>
+        </tr></tbody>
+      </table>
+    </div>
+      <p><a href="#event-table-capital">회차별 참석 조건 보기</a></p>
+    </section>
+    <p class="research-note">2026.12.06 공개 공지 확인 · 서울과 경기 남부의 예배·캠프를 중심으로 정리했어요. 아이자야씩스티원 컨퍼런스는 1/26(화)~28(목) 일정이에요. <a href="https://event-us.kr/i6tyone/event/132826">주최 측 일정 확인</a></p>
+    <section aria-labelledby="weekends-capital">
+      <div class="calendar-heading"><h3 id="weekends-capital">주말 달력</h3><p>행사 이름을 누르면 표에서 전체 일정과 신청 정보를 볼 수 있어요.</p></div>
+      
+      <div class="legend" aria-label="하루 참석 범례"><ul>
+        <li><span class="tag group-day">하루 단체 신청</span> 단체 일일권 또는 교회 일괄 신청</li>
+        <li><span class="tag select">개인 하루 참석</span> 개인 1일권 또는 개인 날짜 선택</li>
+        <li><span class="tag one">원데이</span> 하루 행사 · 단체 접수 확인 필요</li>
+        <li><span class="tag ask">문의</span> 하루 참석 또는 단체 접수 문의</li>
+        <li><span class="tag unknown">미확인</span> 하루 참석 공지 미확인</li>
+        <li><span class="tag limited">제한</span> 저녁집회 또는 조건이 있는 부분 참석</li>
+      <li><span class="tag ask">예정</span> 초청 또는 정기 일정 · 회차와 외부 참석 확인 필요</li></ul></div>
+      <div class="months"><section class="month" id="calendar-capital-1" aria-labelledby="calendar-title-capital-1">
+        <h3 id="calendar-title-capital-1">2027년 1월</h3>
+        <table class="calendar" aria-labelledby="calendar-title-capital-1">
+          <thead><tr><th scope="col">금요일</th><th scope="col">토요일</th><th scope="col">일요일</th></tr></thead>
+          <tbody><tr><td data-date="2027-01-01"><time datetime="2027-01-01">1</time><span class="empty">확인된 일정 없음</span></td><td data-date="2027-01-02"><time datetime="2027-01-02">2</time><span class="empty">확인된 일정 없음</span></td><td data-date="2027-01-03"><time datetime="2027-01-03">3</time><span class="empty">확인된 일정 없음</span></td></tr><tr><td data-date="2027-01-08"><time datetime="2027-01-08">8</time><ul><li><a class="entry group-day" href="#arkcrew-0107"><strong>아크크루 미션캠프</strong><small>경기 광주시 · 선교·찬양·말씀</small><span class="entry-status">무박 하루 4.9만 원 · 단체</span></a></li></ul></td><td data-date="2027-01-09"><time datetime="2027-01-09">9</time><ul><li><a class="entry group-day" href="#arkcrew-0107"><strong>아크크루 미션캠프</strong><small>경기 광주시 · 선교·찬양·말씀</small><span class="entry-status">무박 하루 4.9만 원 · 단체</span></a></li><li><a class="entry select" href="#ccmhub-0109"><strong>CCMHUB 기독교문화 컨퍼런스</strong><small>서울 용산구 · 행사기획 강연</small><span class="entry-status">원데이 1만 원 · 14:00</span></a></li></ul></td><td data-date="2027-01-10"><time datetime="2027-01-10">10</time><span class="empty">확인된 일정 없음</span></td></tr><tr><td data-date="2027-01-15"><time datetime="2027-01-15">15</time><span class="empty">확인된 일정 없음</span></td><td data-date="2027-01-16"><time datetime="2027-01-16">16</time><span class="empty">확인된 일정 없음</span></td><td data-date="2027-01-17"><time datetime="2027-01-17">17</time><span class="empty">확인된 일정 없음</span></td></tr><tr><td data-date="2027-01-22"><time datetime="2027-01-22">22</time><ul><li><a class="entry unknown" href="#rejoice-seoul-0121"><strong>리조이스 청년 예배캠프</strong><small>서울 광진구 · 청년 예배캠프</small><span class="entry-status">하루·저녁 참여 미확인</span></a></li><li><a class="entry ask" href="#markers-ds-0122"><strong>마커스워십 초청 사역</strong><small>서울 · 초청 사역</small><span class="entry-status">초청 예정 · 외부 참석 문의</span></a></li></ul></td><td data-date="2027-01-23"><time datetime="2027-01-23">23</time><ul><li><a class="entry unknown" href="#rejoice-seoul-0121"><strong>리조이스 청년 예배캠프</strong><small>서울 광진구 · 청년 예배캠프</small><span class="entry-status">하루·저녁 참여 미확인</span></a></li><li><a class="entry ask" href="#wakers-0123"><strong>워십웨이커스 찬양예배</strong><small>경기 용인 · 정기 일정 기준</small><span class="entry-status">15:50 · 회차별 확인</span></a></li></ul></td><td data-date="2027-01-24"><time datetime="2027-01-24">24</time><span class="empty">확인된 일정 없음</span></td></tr><tr><td data-date="2027-01-29"><time datetime="2027-01-29">29</time><ul><li><a class="entry select" href="#again-0125"><strong>Again 1907 평양대부흥회</strong><small>경기 북부 파주 · 찬양·말씀·기도</small><span class="entry-status">개인 하루 2만 원</span></a></li><li><a class="entry group-day" href="#fic-0128"><strong>피아워십 FIC 윈터캠프</strong><small>서울 영등포구</small><span class="entry-status">단체 일일권 · 10명 이상</span></a></li><li><a class="entry unknown" href="#campkorea-fire-0129"><strong>캠프코리아 청년 FIRE</strong><small>서울 노원구 · 1월 청년 차수</small><span class="entry-status">하루 공지 미확인</span></a></li></ul></td><td data-date="2027-01-30"><time datetime="2027-01-30">30</time><ul><li><a class="entry select" href="#again-0125"><strong>Again 1907 평양대부흥회</strong><small>경기 북부 파주 · 찬양·말씀·기도</small><span class="entry-status">개인 하루 무료 · 11:30 폐회</span></a></li><li><a class="entry unknown" href="#campkorea-fire-0129"><strong>캠프코리아 청년 FIRE</strong><small>서울 노원구 · 1월 청년 차수</small><span class="entry-status">하루 공지 미확인</span></a></li></ul></td><td data-date="2027-01-31"><time datetime="2027-01-31">31</time><span class="empty">확인된 일정 없음</span></td></tr></tbody>
+        </table>
+      </section><section class="month" id="calendar-capital-2" aria-labelledby="calendar-title-capital-2">
+        <h3 id="calendar-title-capital-2">2027년 2월</h3>
+        <table class="calendar" aria-labelledby="calendar-title-capital-2">
+          <thead><tr><th scope="col">금요일</th><th scope="col">토요일</th><th scope="col">일요일</th></tr></thead>
+          <tbody><tr><td data-date="2027-02-05"><time datetime="2027-02-05">5</time><span class="empty">확인된 일정 없음</span></td><td data-date="2027-02-06"><time datetime="2027-02-06">6</time><span class="empty">확인된 일정 없음</span></td><td data-date="2027-02-07"><time datetime="2027-02-07">7</time><span class="empty">확인된 일정 없음</span></td></tr><tr><td data-date="2027-02-12"><time datetime="2027-02-12">12</time><ul><li><a class="entry select" href="#lamef-0210"><strong>로잔 미디어 포럼</strong><small>서울 용산구 · 미디어 사역 포럼</small><span class="entry-status">개인 1일권 4만 원</span></a></li><li><a class="entry unknown" href="#campkorea-fire-0211"><strong>캠프코리아 청년 FIRE</strong><small>서울 노원구 · 2월 청년 차수</small><span class="entry-status">하루 공지 미확인</span></a></li></ul></td><td data-date="2027-02-13"><time datetime="2027-02-13">13</time><ul><li><a class="entry unknown" href="#campkorea-fire-0211"><strong>캠프코리아 청년 FIRE</strong><small>서울 노원구 · 2월 청년 차수</small><span class="entry-status">하루 공지 미확인</span></a></li></ul></td><td data-date="2027-02-14"><time datetime="2027-02-14">14</time><span class="empty">확인된 일정 없음</span></td></tr><tr><td data-date="2027-02-19"><time datetime="2027-02-19">19</time><span class="empty">확인된 일정 없음</span></td><td data-date="2027-02-20"><time datetime="2027-02-20">20</time><ul><li><a class="entry group-day" href="#world-day-0220"><strong>월드미션 원데이캠프</strong><small>경기 화성 · 원데이 1차</small><span class="entry-status">하루 단체 신청 · 10:30</span></a></li><li><a class="entry group-day" href="#jpeople-0220"><strong>제이피플워십 예수제자캠프</strong><small>서울 성북구</small><span class="entry-status">하루 단체 신청 · 12:30</span></a></li><li><a class="entry one" href="#revival-gunpo-0220"><strong>부흥세대 원데이</strong><small>경기 군포 · 산본교회</small><span class="entry-status">원데이 · 대상·단체 문의</span></a></li><li><a class="entry group-day" href="#campup-0220"><strong>아워럽 ONE DAY 캠프업</strong><small>서울 마포구 · 원데이</small><span class="entry-status">하루 단체 신청 · 14:00</span></a></li></ul></td><td data-date="2027-02-21"><time datetime="2027-02-21">21</time><span class="empty">확인된 일정 없음</span></td></tr><tr><td data-date="2027-02-26"><time datetime="2027-02-26">26</time><ul><li><a class="entry unknown" href="#kuyper-0225"><strong>카이퍼 컨퍼런스</strong><small>서울 동작구 · 학술·사회참여</small><span class="entry-status">하루 공지 미확인</span></a></li></ul></td><td data-date="2027-02-27"><time datetime="2027-02-27">27</time><ul><li><a class="entry unknown" href="#kuyper-0225"><strong>카이퍼 컨퍼런스</strong><small>서울 동작구 · 학술·사회참여</small><span class="entry-status">하루 공지 미확인</span></a></li><li><a class="entry group-day" href="#world-day-0227"><strong>월드미션 원데이캠프</strong><small>경기 화성 · 원데이 2차</small><span class="entry-status">하루 단체 신청 · 10:30</span></a></li><li><a class="entry one" href="#revival-uiwang-0227"><strong>부흥세대 원데이</strong><small>경기 의왕 · 의왕은혜장로교회</small><span class="entry-status">원데이 · 대상·단체 문의</span></a></li><li><a class="entry ask" href="#wakers-0227"><strong>워십웨이커스 찬양예배</strong><small>경기 용인 · 정기 일정 기준</small><span class="entry-status">15:50 · 회차별 확인</span></a></li></ul></td><td data-date="2027-02-28"><time datetime="2027-02-28">28</time><span class="empty">확인된 일정 없음</span></td></tr></tbody>
+        </table>
+      </section></div>
+    </section>
+    <section class="details" id="event-table-capital" aria-labelledby="event-title-capital">
+      <h3 id="event-title-capital">회차별 하루 참석 안내</h3>
+      <p class="research-note">2026.12.06 공개 공지 기준 · 금·토 일정과 하루 참석 조건, 교회 단체 신청 여부를 회차별로 확인했어요.</p>
+      <section id="table-capital-1" aria-labelledby="table-title-capital-1">
+        <h3 id="table-title-capital-1">1월 행사</h3>
+        <div class="table-scroll" tabindex="0" aria-label="1월 행사 표">
+          <table><thead><tr><th scope="col">금·토·일 일정</th><th scope="col">행사</th><th scope="col">장소 · 대상</th><th scope="col">하루 참석 공지 · 조건</th><th scope="col">교회 단체 · 확인 출처</th></tr></thead>
+          <tbody><tr id="arkcrew-0107">
+          <td><strong>1/8(금) · 1/9(토)</strong><small>전체 1/7(목)~1/9(토)</small></td>
+          <th scope="row">아크크루 윈터 미션캠프 ‘깨뜨림’<small>선교·찬양·말씀</small></th>
+          <td>경기 광주시 · 광림수도원<small>전 연령 크리스천 · 청년 참여 가능</small></td>
+          <td><span class="tag group-day">무박 하루 공지</span><small>무박 하루 1인 4만 9천 원. 아크크루 카카오톡으로 단체 신청서를 받아 참석 날짜를 알려 주세요. 전체 캠프는 1/7(목) 14:00에 시작해 1/9(토) 12:00에 끝나요. 1/8(금) 무박 입·퇴장 시각은 공개 안내에서 확인되지 않았어요. 공지에 10명 이상 단체 할인 안내가 있으니 하루 요금에도 적용되는지 접수할 때 확인해 주세요.</small></td>
+          <td>단체 접수 안내 · 최소 인원 미공개<div class="sources"><a href="https://cnts.godpeople.com/p/88848">캠프·부분 참석 안내</a> <a href="https://pf.kakao.com/_vXwEG/chat">공식 단체 접수</a></div></td>
+        </tr><tr id="ccmhub-0109">
+          <td><strong>1/9(토)</strong><small>전체 1/9(토)</small></td>
+          <th scope="row">CCMHUB 기독교문화 &amp; 행사기획 컨퍼런스<small>행사기획 강연</small></th>
+          <td>서울 용산구 · 시티미션교회<small>교회 행사·문화 사역 관심자</small></td>
+          <td><span class="tag select">원데이 수강권</span><small>토요일 14:00~17:00 행사 기획 강연이에요. 이벤터스 수강권은 1인 1만 원이고 1/8(금) 18:00까지 신청할 수 있어요. 교회 일괄 접수 방식은 확인되지 않았어요.</small></td>
+          <td>교회 일괄 접수 미확인<div class="sources"><a href="https://event-us.kr/ccmhub/event/140780">주최 측 신청 페이지</a></div></td>
+        </tr><tr id="rejoice-seoul-0121">
+          <td><strong>1/22(금) · 1/23(토)</strong><small>전체 1/21(목)~1/23(토)</small></td>
+          <th scope="row">리조이스 예배캠프 서울 청년 차수<small>청년 예배캠프</small></th>
+          <td>서울 광진구 · 장로회신학대학교<small>청년</small></td>
+          <td><span class="tag unknown">하루 공지 미확인</span><small>1/21(목)~23(토)에 열리는 C4C·1516교회의 청년 연합 예배캠프예요. 교회 단체와 개인의 기본 접수 안내가 있어요. 2027년 서울 청년 차수의 하루권이나 저녁집회 개방 안내는 확인되지 않았어요.</small></td>
+          <td>기본 교회 접수 안내 · 하루 미확인<div class="sources"><a href="https://1516church.co.kr/Board/Detail/27/2324">1516교회 공지</a> <a href="https://www.c4c.or.kr/">C4C 공식 홈페이지</a> <a href="https://www.christiandaily.co.kr/news/167141">전체 일정·접수 안내</a></div></td>
+        </tr><tr id="markers-ds-0122">
+          <td><strong>1/22(금)</strong><small>전체 1/22(금)</small></td>
+          <th scope="row">마커스워십 서울대성교회 초청 사역<small>초청 사역</small></th>
+          <td>서울 · 서울대성교회<small>외부 청년부 참석 문의</small></td>
+          <td><span class="tag ask">하루 초청 일정 예정</span><small>마커스워십이 1/22(금)을 초청 사역 예정일로 안내했어요. 개최 시각과 외부 교회 청년부 참석 가능 여부는 확인되지 않았어요.</small></td>
+          <td>외부 교회 청년부 참석 미확인<div class="sources"><a href="https://markersworship.com/invitation/?category1=%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD&amp;mod=document&amp;uid=283">마커스워십 초청 일정</a></div></td>
+        </tr><tr id="wakers-0123">
+          <td><strong>1/23(토)</strong><small>전체 1/23(토)</small></td>
+          <th scope="row">워십웨이커스 정기 찬양예배<small>정기 일정 기준</small></th>
+          <td>경기 용인 · 새에덴교회 1층 비전홀<small>청년 찬양팀의 정기예배 · 외부 단체 문의</small></td>
+          <td><span class="tag ask">정기예배 기준</span><small>공식 정기 안내는 매월 넷째 토요일 15:50이에요. 1/23·2/27은 그 기준으로 계산한 날짜예요. 회차별 개최 공지와 외부 단체 참석 방식은 확인되지 않았어요.</small></td>
+          <td>회차별 개최와 외부 단체 참석 미확인<div class="sources"><a href="https://www.worshipwakers.com/">워십웨이커스 정기집회 안내</a></div></td>
+        </tr><tr id="again-0125">
+          <td><strong>1/29(금) · 1/30(토)</strong><small>전체 1/25(월)~1/30(토)</small></td>
+          <th scope="row">제6차 Again 1907 평양대부흥회<small>찬양·말씀·기도</small></th>
+          <td>경기 북부 파주 · 오산리기도원<small>일반 집회 · 청년 참가 가능</small></td>
+          <td><span class="tag select">개인 하루 선택</span><small>공식 신청서에서 날짜별 참석과 숙박을 선택할 수 있어요. 1/29(금) 하루는 성인 2만 원(점심·저녁 포함), 1/30(토)은 무료이며 11:30에 폐회예배를 시작해요. 동반자 추가 기능이 있고 교회 일괄 접수 규정은 확인되지 않았어요.</small></td>
+          <td>동반자 추가 가능 · 교회 일괄 접수 미확인<div class="sources"><a href="https://again1907.kr/gathering/schedule">공식 시간표</a> <a href="https://yjchae.github.io/room-assignment/?g=b5bf14ba-0263-43b7-b331-02dc393c07ec">공식 하루 참석 신청서</a> <a href="https://again1907.kr/gathering/registration">주최 측 문의</a></div></td>
+        </tr><tr id="fic-0128">
+          <td><strong>1/29(금)</strong><small>전체 1/28(목)~1/29(금)</small></td>
+          <th scope="row">피아워십 FIC 윈터캠프</th>
+          <td>서울 영등포구 · 여의도순복음교회 본당<small>청소년·청년 및 모든 세대</small></td>
+          <td><span class="tag group-day">단체 일일권 공지</span><small>1/29(금) 10:00~23:00. 단체 일일권은 10명 이상 1인 6만 3천 원으로 공지됐어요. 금요일에는 피아워십·위러브·패션팀과 이찬수 목사·Marc Choi 목사가 함께해요. 예매처에서 잔여 수량을 확인해 주세요.</small></td>
+          <td>10명 이상 · 1인 63,000원<div class="sources"><a href="https://www.youtube.com/watch?v=dpyHVWyDgMg">피아워십 행사 안내</a> <a href="https://fic-wintercamp-2027.netlify.app/">공식 안내센터</a> <a href="https://imginn.com/p/DfZPZxamJW6/">단체 요금 공지</a> <a href="https://smartstore.naver.com/faithinaction/products/13782450391">공식 예매처</a></div></td>
+        </tr><tr id="campkorea-fire-0129">
+          <td><strong>1/29(금) · 1/30(토)</strong><small>전체 1/29(금)~1/30(토)</small></td>
+          <th scope="row">캠프코리아 청년 FIRE 겨울캠프<small>1월 청년 차수</small></th>
+          <td>서울 노원구 · 서울여자대학교<small>청년·대학생</small></td>
+          <td><span class="tag unknown">하루 공지 미확인</span><small>1월 무박 2일 6만 2천 원, 2월 무박 3일 8만 원으로 안내돼 있어요. 두 회차 모두 하루권이나 금·토 하루만 참석하는 규정은 청년 FIRE 공지에서 확인되지 않았어요.</small></td>
+          <td>무박 여러 날 옵션 안내 · 하루 미확인<div class="sources"><a href="https://pf.kakao.com/_xburcM/114897555">주최 측 회차·요금 공지</a> <a href="https://pf.kakao.com/_xburcM">주최 측 카카오톡</a></div></td>
+        </tr></tbody></table>
+        </div>
+      </section><section id="table-capital-2" aria-labelledby="table-title-capital-2">
+        <h3 id="table-title-capital-2">2월 행사</h3>
+        <div class="table-scroll" tabindex="0" aria-label="2월 행사 표">
+          <table><thead><tr><th scope="col">금·토·일 일정</th><th scope="col">행사</th><th scope="col">장소 · 대상</th><th scope="col">하루 참석 공지 · 조건</th><th scope="col">교회 단체 · 확인 출처</th></tr></thead>
+          <tbody><tr id="lamef-0210">
+          <td><strong>2/12(금)</strong><small>전체 2/10(수)~2/12(금)</small></td>
+          <th scope="row">제2회 로잔 미디어 인게이지먼트 포럼<small>미디어 사역 포럼</small></th>
+          <td>서울 용산구 · 만리현교회<small>신앙·미디어 사역에 관심 있는 청년·성인</small></td>
+          <td><span class="tag select">1일 부분참석권</span><small>2/12(금) 일정이 있고 주최 측 예매처에 1일 부분 참석권 4만 원과 점심 포함 4만 8천 원 옵션이 있어요. 12/31(목) 23:30까지 접수하며, 교회 일괄 등록은 확인되지 않았어요.</small></td>
+          <td>교회 일괄 접수 미확인<div class="sources"><a href="https://www.lamef.org/schedule">공식 시간표</a> <a href="https://event-us.kr/lamefkorea/event/129879">주최 측 1일권 예매</a></div></td>
+        </tr><tr id="campkorea-fire-0211">
+          <td><strong>2/12(금) · 2/13(토)</strong><small>전체 2/11(목)~2/13(토)</small></td>
+          <th scope="row">캠프코리아 청년 FIRE 겨울캠프<small>2월 청년 차수</small></th>
+          <td>서울 노원구 · 서울여자대학교<small>청년·대학생</small></td>
+          <td><span class="tag unknown">하루 공지 미확인</span><small>1월 무박 2일 6만 2천 원, 2월 무박 3일 8만 원으로 안내돼 있어요. 두 회차 모두 하루권이나 금·토 하루만 참석하는 규정은 청년 FIRE 공지에서 확인되지 않았어요.</small></td>
+          <td>무박 여러 날 옵션 안내 · 하루 미확인<div class="sources"><a href="https://pf.kakao.com/_xburcM/114897555">주최 측 회차·요금 공지</a> <a href="https://pf.kakao.com/_xburcM">주최 측 카카오톡</a></div></td>
+        </tr><tr id="world-day-0220">
+          <td><strong>2/20(토)</strong><small>전체 2/20(토)</small></td>
+          <th scope="row">월드미션 원데이캠프<small>원데이 1차</small></th>
+          <td>경기 화성 · 효행중앙교회 본성전<small>청소년·청년 (교역자·교사 포함)</small></td>
+          <td><span class="tag group-day">원데이 공지</span><small>10:30~18:00. 공식 교회 신청서에서 차수를 고르고 교회명과 인원을 등록해요. 식비 포함 1인 1/3까지 2만 5천 원, 2/7까지 3만 원, 2/8부터 3만 5천 원. 1차 민호기·김준영, 2차 강은도·브라이언킴이 참여해요.</small></td>
+          <td>교회 신청서 · 최소 인원 미공개<div class="sources"><a href="https://www.wmcamp.net/">공식 일정</a> <a href="https://wmcamp.app/camp/register">교회 단체 신청</a></div></td>
+        </tr><tr id="jpeople-0220">
+          <td><strong>2/20(토)</strong><small>전체 2/20(토)</small></td>
+          <th scope="row">제이피플워십 예수제자캠프 G.L.O.W</th>
+          <td>서울 성북구 · 정릉 벧엘교회<small>청소년·청년</small></td>
+          <td><span class="tag group-day">원데이 공지</span><small>12:30~20:30. 교회 대표자가 카카오톡 1:1 채팅으로 단체 신청할 수 있어요. 저녁식사 포함 1인 12/31까지 2만 5천 원, 1/1부터 2만 8천 원. 2/14 접수 마감 또는 500명 선착순 마감.</small></td>
+          <td>대표자 일괄 접수 · 최소 인원 미공개<div class="sources"><a href="https://www.youtube.com/channel/UCCO3nSB18_0K6TupPZPS6AA">주최 측 공지</a> <a href="https://pf.kakao.com/_DKQJd">카카오톡 접수</a></div></td>
+        </tr><tr id="revival-gunpo-0220">
+          <td><strong>2/20(토)</strong><small>전체 2/20(토)</small></td>
+          <th scope="row">부흥세대 원데이캠프</th>
+          <td>경기 군포 · 산본교회<small>청년 참가 여부 확인 필요</small></td>
+          <td><span class="tag one">원데이 공지</span><small>토요일 하루 행사예요. 청년부 참가 대상과 단체 접수 방식은 확인되지 않았어요.</small></td>
+          <td>청년 참가와 단체 접수 미확인<div class="sources"><a href="https://imginn.com/p/DfHbKf7mPDO/">일정 공지</a> <a href="https://pf.kakao.com/_xeZKxeV">주최 측 문의</a></div></td>
+        </tr><tr id="campup-0220">
+          <td><strong>2/20(토)</strong><small>전체 2/20(토)</small></td>
+          <th scope="row">아워럽 ONE DAY 캠프업<small>원데이</small></th>
+          <td>서울 마포구 · 아현장로교회<small>청소년·청년</small></td>
+          <td><span class="tag group-day">원데이 공지</span><small>14:00~21:00. 공식 신청서에서 교회 참여를 선택하고 총인원을 입력해요. 최소 인원은 미공개예요. 1인 2만 8천 원(~12/31), 3만 원(1/1~17), 3만 3천 원(1/18~2/7).</small></td>
+          <td>교회 참여 양식 · 최소 인원 미공개<div class="sources"><a href="https://docs.google.com/forms/d/e/1FAIpQLSejJekfNKSqNnIdNUNrYKIHAvg3BI3nb1riY8nkzRyXBAR30Q/viewform">교회 참여 신청서</a> <a href="https://litt.ly/about.camp_up">공식 팜플렛</a></div></td>
+        </tr><tr id="kuyper-0225">
+          <td><strong>2/26(금) · 2/27(토)</strong><small>전체 2/25(목)~2/27(토)</small></td>
+          <th scope="row">2027 한국 카이퍼 컨퍼런스<small>학술·사회참여</small></th>
+          <td>서울 동작구 · 숭실대학교 한경직기념관<small>기독교 세계관·사회 참여 관심자</small></td>
+          <td><span class="tag unknown">하루 공지 미확인</span><small>기독교 신앙과 공공영역을 다루는 학술·사회참여 컨퍼런스예요. 2/26(금)·27(토) 일정이 있고, 공식 등록 페이지에는 하루권이나 단체 등록 세부 조건이 표시되지 않아요.</small></td>
+          <td>공식 등록 세부 안내 대기<div class="sources"><a href="https://www.2027kuyper.org/notice/0033">공식 일정</a> <a href="https://www.2027kuyper.org/register">공식 등록 안내</a></div></td>
+        </tr><tr id="world-day-0227">
+          <td><strong>2/27(토)</strong><small>전체 2/27(토)</small></td>
+          <th scope="row">월드미션 원데이캠프<small>원데이 2차</small></th>
+          <td>경기 화성 · 효행중앙교회 본성전<small>청소년·청년 (교역자·교사 포함)</small></td>
+          <td><span class="tag group-day">원데이 공지</span><small>10:30~18:00. 공식 교회 신청서에서 차수를 고르고 교회명과 인원을 등록해요. 식비 포함 1인 1/3까지 2만 5천 원, 2/7까지 3만 원, 2/8부터 3만 5천 원. 1차 민호기·김준영, 2차 강은도·브라이언킴이 참여해요.</small></td>
+          <td>교회 신청서 · 최소 인원 미공개<div class="sources"><a href="https://www.wmcamp.net/">공식 일정</a> <a href="https://wmcamp.app/camp/register">교회 단체 신청</a></div></td>
+        </tr><tr id="revival-uiwang-0227">
+          <td><strong>2/27(토)</strong><small>전체 2/27(토)</small></td>
+          <th scope="row">부흥세대 원데이캠프</th>
+          <td>경기 의왕 · 의왕은혜장로교회<small>청년 참가 여부 확인 필요</small></td>
+          <td><span class="tag one">원데이 공지</span><small>토요일 하루 행사예요. 청년부 참가 대상과 단체 접수 방식은 확인되지 않았어요.</small></td>
+          <td>청년 참가와 단체 접수 미확인<div class="sources"><a href="https://imginn.com/p/DfHbKf7mPDO/">일정 공지</a> <a href="https://pf.kakao.com/_xeZKxeV">주최 측 문의</a></div></td>
+        </tr><tr id="wakers-0227">
+          <td><strong>2/27(토)</strong><small>전체 2/27(토)</small></td>
+          <th scope="row">워십웨이커스 정기 찬양예배<small>정기 일정 기준</small></th>
+          <td>경기 용인 · 새에덴교회 1층 비전홀<small>청년 찬양팀의 정기예배 · 외부 단체 문의</small></td>
+          <td><span class="tag ask">정기예배 기준</span><small>공식 정기 안내는 매월 넷째 토요일 15:50이에요. 1/23·2/27은 그 기준으로 계산한 날짜예요. 회차별 개최 공지와 외부 단체 참석 방식은 확인되지 않았어요.</small></td>
+          <td>회차별 개최와 외부 단체 참석 미확인<div class="sources"><a href="https://www.worshipwakers.com/">워십웨이커스 정기집회 안내</a></div></td>
+        </tr></tbody></table>
+        </div>
+      </section>
+    </section>
+  </section>
+  <section class="region-panel" id="friday" aria-labelledby="heading-friday">
+    <div class="region-heading"><h2 id="heading-friday">금요일 하루 참석</h2></div>
+    <p class="research-note">2027년 1–2월 충청권·서울·경기권 금요일 일정 중 하루 참석 5개 회차와 저녁집회 현장 접수 2개 회차예요.</p>
+    <section class="details application-summary" aria-labelledby="friday-group-title">
+      <h3 id="friday-group-title">교회 일괄 신청</h3>
+      <p>공개 안내에서 확인한 두 회차는 서울·경기권이에요.</p>
+      <div class="table-scroll" tabindex="0" aria-labelledby="friday-group-title">
+      <table aria-labelledby="friday-group-title">
+        <thead><tr><th scope="col">참석일</th><th scope="col">행사 · 장소</th><th scope="col">금요일 시간</th><th scope="col">1인 참가비</th><th scope="col">신청 · 확인 사항</th></tr></thead>
+        <tbody><tr>
+          <td><strong>1/8(금)</strong></td>
+          <th scope="row"><a href="#arkcrew-0107">아크크루 윈터 미션캠프 ‘깨뜨림’</a><small>경기 광주시 · 광림수도원 · 선교·찬양·말씀</small></th>
+          <td>1/8(금) 무박 입·퇴장 시각은 공개 안내에서 미확인</td>
+          <td>49,000원 · 무박 하루</td>
+          <td><div class="sources"><a href="https://pf.kakao.com/_vXwEG/chat">카카오톡 단체 접수·문의</a> <a href="https://cnts.godpeople.com/p/88848">주최 측 부분 참석 안내</a> <a href="https://docs.google.com/forms/d/e/1FAIpQLSdQs2WRBqyyWVcWV0RudL-0OzYyRJMOvI4Z8qz0TGMak48d-g/viewform">개인 신청서의 요금 예시</a></div><small>개인 신청서의 금요일 10:00은 요금 계산 예시예요. 금요일 무박 단체 입·퇴장 시각 문의 010-2709-2414.</small></td>
+        </tr><tr>
+          <td><strong>1/29(금)</strong></td>
+          <th scope="row"><a href="#fic-0128">피아워십 FIC 윈터캠프</a><small>서울 영등포구 · 여의도순복음교회 본당</small></th>
+          <td>10:00–23:00</td>
+          <td>63,000원 · 단체 일일권</td>
+          <td><div class="sources"><a href="https://smartstore.naver.com/faithinaction/products/13782450391">공식 예매처</a> <a href="https://www.youtube.com/watch?v=dpyHVWyDgMg">공식 일정</a> <a href="https://imginn.com/p/DfZPZxamJW6/">공개 요금 안내</a></div><small>10명 이상. 공식 예매처에서 금요일 일일권 옵션과 잔여 수량 확인.</small></td>
+        </tr></tbody>
+      </table>
+    </div>
+    </section>
+    <section class="details application-summary" aria-labelledby="friday-individual-title">
+      <h3 id="friday-individual-title">개인 1일권 · 날짜 선택 신청</h3>
+      <p>참석할 금요일을 정해 각자 신청할 수 있어요. 약 20명이 같은 날 참석하려면 예매처에서 신청 가능한 인원을 확인해 주세요.</p>
+      <div class="table-scroll" tabindex="0" aria-labelledby="friday-individual-title">
+      <table aria-labelledby="friday-individual-title">
+        <thead><tr><th scope="col">참석일</th><th scope="col">행사 · 장소</th><th scope="col">금요일 시간</th><th scope="col">1인 참가비</th><th scope="col">신청 · 확인 사항</th></tr></thead>
+        <tbody><tr>
+          <td><strong>1/29(금)</strong></td>
+          <th scope="row"><a href="#ubf-0128">UBF 전국 청년대학생 수양회</a><small>충남 예산 · 리솜리조트</small></th>
+          <td>07:30 아침식사 · 09:00 첫 프로그램 · 21:30 마지막 프로그램 시작</td>
+          <td>하루 금액은 공개 안내에서 미확인 · 인증 후 자동 계산</td>
+          <td><div class="sources"><a href="https://young.ubf.kr/register">개인 등록</a> <a href="https://young.ubf.kr/#schedule">공식 시간표</a> <a href="mailto:skyfish0407@hanmail.net">참가비 문의</a></div><small>이메일 인증 후 개인 등록에서 1/29(금)만 선택하면 금액을 확인할 수 있어요. 마지막 프로그램 종료 시각은 공개 시간표에 표시되지 않아요.</small></td>
+        </tr><tr>
+          <td><strong>1/29(금)</strong></td>
+          <th scope="row"><a href="#again-0125">제6차 Again 1907 평양대부흥회</a><small>경기 북부 파주 · 오산리기도원 · 찬양·말씀·기도</small></th>
+          <td>09:30–23:00 예배 · 철야는 23:30부터</td>
+          <td>성인 20,000원 · 점심·저녁 포함</td>
+          <td><div class="sources"><a href="https://again1907.kr/gathering/registration">하루 참석 신청</a> <a href="https://again1907.kr/gathering/schedule">공식 시간표</a></div><small>금요일만 선택. 동반 참석자 추가 가능. 교회 일괄 접수 방식은 미확인.</small></td>
+        </tr><tr>
+          <td><strong>2/12(금)</strong></td>
+          <th scope="row"><a href="#lamef-0210">제2회 로잔 미디어 인게이지먼트 포럼</a><small>서울 용산구 · 만리현교회 · 미디어 사역 포럼</small></th>
+          <td>09:30–16:00 · 금요일 프로그램 시간표 기준</td>
+          <td>40,000원 · 점심 포함 48,000원</td>
+          <td><div class="sources"><a href="https://event-us.kr/lamefkorea/event/129879">이벤터스 1일권</a> <a href="https://www.lamef.org/schedule">공식 시간표</a></div><small>부분참석(1일) 선택. 예매 페이지의 행사 종료 표기는 18:30이에요.</small></td>
+        </tr></tbody>
+      </table>
+    </div>
+    </section>
+    <section class="details application-summary" aria-labelledby="friday-evening-title">
+      <h3 id="friday-evening-title">금요일 저녁집회 현장 접수</h3>
+      <div class="table-scroll" tabindex="0" aria-labelledby="friday-evening-title">
+      <table aria-labelledby="friday-evening-title">
+        <thead><tr><th scope="col">참석일</th><th scope="col">행사 · 장소</th><th scope="col">금요일 시간</th><th scope="col">1인 참가비</th><th scope="col">신청 · 확인 사항</th></tr></thead>
+        <tbody><tr>
+          <td><strong>1/22(금)</strong></td>
+          <th scope="row"><a href="#nameless-0121">네임리스 겨울캠프</a><small>대전 · 배재대학교 21세기관 스포렉스홀 · 28차</small></th>
+          <td>둘째 날 저녁집회 · 황덕영 목사</td>
+          <td>20,000원 · 저녁집회 1회</td>
+          <td><div class="sources"><a href="https://nameless.or.kr/boards/190/view?referer=%2Fpages%2Fquestion">공식 현장 접수 안내</a> <a href="https://nameless.or.kr/pages/yschedule">공식 일정</a> <a href="https://pf.kakao.com/_aHxeXs">카카오톡 문의</a></div><small>사전 등록 없이 당일 현장 접수. 정확한 시작 시각은 운영팀 확인.</small></td>
+        </tr><tr>
+          <td><strong>1/29(금)</strong></td>
+          <th scope="row"><a href="#nameless-0128">네임리스 겨울캠프</a><small>대전 · 배재대학교 21세기관 스포렉스홀 · 30차</small></th>
+          <td>둘째 날 저녁집회 · 김현철 목사</td>
+          <td>20,000원 · 저녁집회 1회</td>
+          <td><div class="sources"><a href="https://nameless.or.kr/boards/190/view?referer=%2Fpages%2Fquestion">공식 현장 접수 안내</a> <a href="https://nameless.or.kr/pages/yschedule">공식 일정</a> <a href="https://pf.kakao.com/_aHxeXs">카카오톡 문의</a></div><small>사전 등록 없이 당일 현장 접수. 정확한 시작 시각은 운영팀 확인.</small></td>
+        </tr></tbody>
+      </table>
+    </div>
+    </section>
+  </section>
+  <footer><p>등록 조건 확인 기준 2026년 12월 6일. 최신 접수 상태는 각 행사 공지에서 확인할 수 있어요.</p></footer>
+</main>
+<script>
+(() => {
+  const tablist = document.querySelector('.region-tabs');
+  const tabs = [...tablist.querySelectorAll('a')];
+  const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
+  tablist.setAttribute('role', 'tablist');
+
+  tabs.forEach((tab, index) => {
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panels[index].id);
+    panels[index].setAttribute('role', 'tabpanel');
+    panels[index].setAttribute('aria-labelledby', tab.id);
+    panels[index].tabIndex = 0;
+  });
+
+  function select(index) {
+    tabs.forEach((tab, i) => {
+      const active = i === index;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      panels[i].hidden = !active;
+    });
+  }
+
+  function syncHash(scroll = false) {
+    const id = window.location.hash.slice(1);
+    const target = document.getElementById(id);
+    const index = panels.findIndex(panel => target && panel.contains(target));
+    select(index < 0 ? 0 : index);
+    if (scroll && index >= 0 && target !== panels[index]) {
+      target.scrollIntoView({block: 'start'});
+    }
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', event => {
+      event.preventDefault();
+      select(index);
+      if (window.location.hash !== tab.hash) history.pushState(null, '', tab.hash);
+    });
+    tab.addEventListener('keydown', event => {
+      if (event.key === ' ') {
+        event.preventDefault();
+        tab.click();
+        return;
+      }
+      const destinations = {ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: tabs.length - 1};
+      if (!Object.hasOwn(destinations, event.key)) return;
+      event.preventDefault();
+      const next = (destinations[event.key] + tabs.length) % tabs.length;
+      tabs[next].focus();
+      tabs[next].click();
+    });
+  });
+
+  window.addEventListener('hashchange', () => syncHash(true));
+  syncHash();
+})();
+</script>
+</body>
+</html>
